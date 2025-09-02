@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Protobanco – Wireframes</title>
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<header class="app-header">
+		<h1>Protobanco</h1>
+		<div class="status">
+			<span id="net-status-dot" class="dot online"></span>
+			<span id="net-status-text">Online</span>
+		</div>
+	</header>
+
+	<main id="app">
+		<section id="screen-home" class="screen active" aria-label="Home">
+			<div class="card balances">
+				<div>
+					<div class="label">Saldo confirmado</div>
+					<div class="value" id="balance-confirmed">$2,560.00</div>
+				</div>
+				<div>
+					<div class="label">Saldo offline disp.</div>
+					<div class="value" id="balance-offline">$600.00</div>
+				</div>
+			</div>
+			<div class="quick-actions">
+				<button class="action" data-nav="pagar">Pagar</button>
+				<button class="action" data-nav="cobrar">Cobrar</button>
+				<button class="action" data-nav="credito">Crédito</button>
+				<button class="action" data-nav="frijolitos">Frijolitos</button>
+			</div>
+			<div class="card list">
+				<h3>Movimientos recientes</h3>
+				<ul id="recent-movements">
+					<li>Pago a Ana −$120</li>
+					<li>Cobro de Luis +$80</li>
+					<li>Desembolso crédito +$500</li>
+				</ul>
+			</div>
+		</section>
+
+		<section id="screen-pagar" class="screen" aria-label="Pagar">
+			<div class="card">
+				<h2>Pagar</h2>
+				<label>Enviar a</label>
+				<select id="pay-destination">
+					<option>QR</option>
+					<option>Contacto</option>
+				</select>
+				<label for="pay-amount">Monto</label>
+				<input id="pay-amount" type="number" min="1" step="0.01" placeholder="0.00" />
+				<label for="pay-note">Nota (opcional)</label>
+				<input id="pay-note" type="text" placeholder="…" />
+				<div class="hint">Límite offline hoy: <span id="limit-offline">$600.00</span></div>
+			</div>
+			<div class="card">
+				<h3>Resumen</h3>
+				<div class="kv"><span>Monto</span><span id="summary-amount">$0.00</span></div>
+				<div class="kv"><span>Comisión</span><span>$0.00</span></div>
+				<div class="kv"><span>Método</span><span>Voucher offline</span></div>
+				<div class="kv"><span>Expira</span><span id="voucher-expiry">15 min</span></div>
+				<button id="btn-confirm-pay" class="primary">Confirmar con PIN/Bio</button>
+			</div>
+		</section>
+
+		<section id="screen-cobrar" class="screen" aria-label="Cobrar">
+			<div class="card">
+				<h2>Cobrar</h2>
+				<h3>Mostrar QR para pago</h3>
+				<label for="charge-amount">Monto (opcional)</label>
+				<input id="charge-amount" type="number" min="0" step="0.01" placeholder="0.00" />
+				<div class="qr-box" id="charge-qr">QR</div>
+				<div class="hint">Alias: @tulocal</div>
+			</div>
+			<div class="card">
+				<h3>Escanear voucher</h3>
+				<textarea id="voucher-input" rows="4" placeholder='Pega voucher JSON aquí'></textarea>
+				<div id="voucher-validation" class="hint"></div>
+				<div class="row">
+					<button id="btn-validate-voucher">Validar</button>
+					<button id="btn-accept-voucher" class="primary" disabled>Aceptar</button>
+				</div>
+			</div>
+		</section>
+
+		<section id="screen-historial" class="screen" aria-label="Historial">
+			<div class="card">
+				<h2>Historial</h2>
+				<div class="filters">
+					<select id="history-filter">
+						<option value="all">Todos</option>
+						<option value="pending">Pendiente offline</option>
+						<option value="settled">Conciliado</option>
+					</select>
+				</div>
+				<ul id="history-list" class="list"></ul>
+			</div>
+		</section>
+
+		<section id="screen-credito" class="screen" aria-label="Crédito">
+			<div class="card">
+				<h2>Crédito</h2>
+				<div class="kv"><span>Línea disponible</span><span id="credit-line">$1,000.00</span></div>
+				<div class="kv"><span>Puntos</span><span id="points-total">320</span></div>
+				<div class="kv"><span>Nivel</span><span id="points-level">Planta</span></div>
+			</div>
+			<div class="card">
+				<h3>Simulador</h3>
+				<label>Monto</label>
+				<input id="loan-amount" type="number" min="100" step="10" placeholder="500" />
+				<label>Plazo (días)</label>
+				<select id="loan-term">
+					<option value="30">30</option>
+					<option value="60">60</option>
+					<option value="90">90</option>
+				</select>
+				<button id="btn-simulate" class="primary">Calcular</button>
+				<div id="offer" class="offer hidden"></div>
+			</div>
+		</section>
+
+		<section id="screen-frijolitos" class="screen" aria-label="Frijolitos">
+			<div class="card">
+				<h2>Frijolitos</h2>
+				<div class="progress">
+					<div id="points-progress" class="progress-bar" style="width: 80%"></div>
+				</div>
+				<div class="garden" aria-label="Chinampa">
+					<div class="plant plant-1">🌱</div>
+					<div class="plant plant-2">🌿</div>
+					<div class="plant plant-3">🌳</div>
+				</div>
+				<div class="list">
+					<h3>Hitos</h3>
+					<ul>
+						<li>10 pagos sin fallas (+50)</li>
+						<li>30 días sin incidentes (+6)</li>
+						<li>3 referidos (+30)</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section id="screen-cashout" class="screen" aria-label="Cash-out">
+			<div class="card">
+				<h2>Cash‑out</h2>
+				<label for="cashout-amount">Monto fiat</label>
+				<input id="cashout-amount" type="number" min="10" step="1" placeholder="300" />
+				<label for="cashout-asset">Activo</label>
+				<select id="cashout-asset">
+					<option>USDC</option>
+					<option>USDT</option>
+				</select>
+				<label for="cashout-agent">Agente</label>
+				<select id="cashout-agent">
+					<option>Agente Centro</option>
+					<option>Agente Norte</option>
+				</select>
+				<button id="btn-create-cashout" class="primary">Generar QR + OTP</button>
+				<div id="cashout-order" class="offer hidden">
+					<div class="qr-box">QR</div>
+					<div class="kv"><span>OTP</span><span id="cashout-otp">—</span></div>
+					<div class="hint">Estado: Pendiente offline</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<nav class="tabbar">
+		<button data-nav="home" class="active">Home</button>
+		<button data-nav="historial">Historial</button>
+		<button data-nav="pagar">Pagar</button>
+		<button data-nav="cobrar">Cobrar</button>
+		<button data-nav="credito">Crédito</button>
+		<button data-nav="frijolitos">Frijolitos</button>
+		<button data-nav="cashout">Cash‑out</button>
+	</nav>
+
+	<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+		<div class="modal-content">
+			<h3>Voucher generado</h3>
+			<div class="qr-box large" id="pay-qr">QR</div>
+			<div class="kv"><span>Nonce</span><span id="pay-nonce">—</span></div>
+			<div class="kv"><span>Expira</span><span id="pay-expiry">—</span></div>
+			<div class="row end">
+				<button id="btn-close-modal" class="primary">Listo</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="app.js"></script>
+</body>
+</html>
+
