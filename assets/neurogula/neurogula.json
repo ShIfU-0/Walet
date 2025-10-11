@@ -1,0 +1,101 @@
+{
+  "name": "Neurogula",
+  "description": "Criatura mutante con cerebro expuesto y cuerpo gusano. Estilo pixel/pastel-horror.",
+  "sprite": {
+    "file": "neurogula_spritesheet.png",
+    "frameSize": {
+      "w": 64,
+      "h": 64
+    },
+    "frames": [
+      "idle",
+      "acid",
+      "burrow",
+      "pulse"
+    ],
+    "animations": {
+      "idle": {
+        "frames": [
+          0
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "acid": {
+        "frames": [
+          1
+        ],
+        "fps": 4,
+        "loop": false
+      },
+      "burrow": {
+        "frames": [
+          2
+        ],
+        "fps": 4,
+        "loop": false
+      },
+      "pulse": {
+        "frames": [
+          3
+        ],
+        "fps": 6,
+        "loop": true
+      }
+    }
+  },
+  "palette": {
+    "skin_light": [
+      240,
+      190,
+      200
+    ],
+    "skin": [
+      210,
+      140,
+      160
+    ],
+    "skin_dark": [
+      150,
+      80,
+      100
+    ],
+    "blood": [
+      170,
+      30,
+      60
+    ],
+    "vein": [
+      110,
+      40,
+      90
+    ],
+    "brain": [
+      255,
+      100,
+      150
+    ],
+    "acid": [
+      140,
+      230,
+      120
+    ],
+    "shadow": [
+      40,
+      20,
+      30
+    ],
+    "outline": [
+      0,
+      0,
+      0
+    ]
+  },
+  "abilities": [
+    "Neuroexplosion (pulso psíquico)",
+    "Regeneración de carne",
+    "Emboscada subterránea",
+    "Vómito ácido",
+    "Invocación de parásitos"
+  ]
+}
