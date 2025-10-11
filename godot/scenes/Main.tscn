@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" uid="uid://neurogula" path="res://assets/neurogula/neurogula_spritesheet.png" id=1]
+[ext_resource type="Script" path="res://scripts/Neurogula.gd" id=2]
+
+[node name="Main" type="Node2D"]
+
+[node name="Neurogula" type="AnimatedSprite2D" parent="."]
+position = Vector2(320, 240)
+scale = Vector2(4, 4)
+script = ExtResource( 2 )
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, 240)
+current = true
